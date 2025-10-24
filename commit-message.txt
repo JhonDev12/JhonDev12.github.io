@@ -1,0 +1,41 @@
+feat: cinematic section transitions, light/dark theme, and hero contrast polish
+
+- GSAP + ScrollTrigger
+  - Add `src/scrollAnimations.js` with pinned wrapper, crossfade + zoom between full-screen sections, and scrubbed timeline.
+  - Remove aggressive snap; enable `ScrollTrigger.normalizeScroll(true)` to avoid jumps.
+  - Tune timings to be gradual and elegant; shorten overall scroll distance (x2) and set `scrub: 1.0`.
+  - Refresh on resize and clean up on HMR.
+
+- App structure
+  - Wrap the 4 sections in `<main id="sections-wrapper" class="h-screen overflow-hidden">` and initialize animations in `onMounted`.
+  - Make the root theme-aware: `bg-white text-slate-900 dark:bg-black dark:text-white`.
+
+- Theme system
+  - Enable `darkMode: 'class'` in `tailwind.config.js`.
+  - Add `src/theme.js` with `initTheme()` and `toggleTheme()`; default to light and persist choice in localStorage.
+  - Call `initTheme()` in `src/main.js` before mount.
+
+- Navbar
+  - Rework `Navbar.vue` with a light/dark toggle (sun/moon), consistent primary hover color, and translucent background per theme.
+
+- Hero section
+  - Increase contrast so the title never gets lost over video: stronger dark overlay, white title with subtle drop shadow, and white/80 subtitle.
+  - Add social actions (GitHub, LinkedIn, Email) with larger icons and accessible labels.
+  - Update LinkedIn to provided profile URL and add `id="hero"` for anchors.
+  - Keep video fallback with `poster` for Brave compatibility.
+
+- About section
+  - Add a clean grid of larger tech icons (Vue, Angular, Laravel, Tailwind, MySQL, Postman, Selenium, Node) styled with Tailwind only.
+
+- Projects section
+  - Convert to 3 cards with theme-aware surfaces and text.
+
+- Contact section
+  - Card-like panel with theme-aware background/borders and quick actions (Email, GitHub, LinkedIn).
+
+- Global styles
+  - Let Tailwind control colors (remove hardcoded body background in `src/style.css`).
+
+Notes
+- All styles remain Tailwind utilities only (no extra CSS files).
+- The cinematic scroll replaces default page scroll while the wrapper is pinned.
